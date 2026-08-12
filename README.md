@@ -12,9 +12,17 @@ Proyecto de aseguramiento de calidad sobre el servicio de creación de kits de p
 |---|---|
 | Endpoints cubiertos | 2 |
 | Casos de prueba diseñados | 47 |
+| Casos ejecutables en la colección de Postman | 9 |
 | Fallos detectados | 29 |
 | Defectos únicos reportados | 5 |
 | Zonas grises documentadas | 3 |
+
+> **Sobre la diferencia entre 47 y 9:** los 47 casos de prueba están diseñados y documentados en
+> [`casos-de-prueba/`](casos-de-prueba/), con precondiciones, pasos, datos y resultado esperado.
+> La colección de Postman contiene los **9 casos representativos** de cada clase de equivalencia
+> y de cada valor límite: son los que ejecutan de forma automática la cobertura del diseño.
+> Ejecutar las 47 variantes una por una en Postman habría sido redundante — varias comparten
+> la misma clase de equivalencia y, por definición, el mismo resultado esperado.
 
 ---
 
@@ -61,17 +69,23 @@ Ver [`docs/zonas-grises.md`](docs/zonas-grises.md).
 
 | Carpeta | Qué contiene |
 |---|---|
-| [`postman/`](postman/) | Colección de Postman lista para importar |
-| [`casos-de-prueba/`](casos-de-prueba/) | Los 47 casos con precondiciones, pasos y resultado esperado |
+| [`postman/`](postman/) | Colección con los 9 casos ejecutables, cada uno con su descripción y sus tests |
+| [`casos-de-prueba/`](casos-de-prueba/) | Los 47 casos diseñados, con precondiciones, pasos y resultado esperado |
 | [`defectos/`](defectos/) | Informe de los 5 defectos con sus capturas |
 | [`docs/`](docs/) | Zonas grises y notas de análisis de requisitos |
 
 ## Cómo reproducir las pruebas
 
-1. Descarga el archivo de la carpeta `postman/`
+1. Descarga `postman/urban-grocers.postman_collection.json`
 2. En Postman: *Import* → selecciona el archivo
-3. Configura la variable de entorno `base_url`
+3. Abre la colección → pestaña *Variables* → reemplaza `base_url` por la URL vigente del entorno
 4. Ejecuta la colección con el *Collection Runner*
+
+> El entorno de pruebas de TripleTen es efímero: la URL cambia en cada sesión, por eso está
+> parametrizada en una única variable y no escrita dentro de cada petición.
+
+Cada petición documenta en su descripción el objetivo, la técnica de diseño aplicada, los datos
+de entrada y el resultado esperado. Los tests validan el código de estado y el tiempo de respuesta.
 
 ---
 
